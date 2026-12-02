@@ -128,7 +128,8 @@ class cron_processor implements processor {
             if ($taskname && ($this->tasksampleset === null)) {
                 $this->tasksampleset = new excimer_sample_set($taskname, $this->sampletime);
                 $this->memoryusagesampleset = new memory_sample_set($taskname, $this->sampletime);
-                if ($memoryusage) { // Ensure this only adds the mem usage for the initial base sample due to accuracy.
+                // Ensure this only adds the mem usage for the initial base sample due to accuracy.
+                if ($memoryusage) {
                     $this->memoryusagesampleset->add_sample(['sampleindex' => 0, 'value' => $memoryusage]);
                     $memoryusage = 0;
                 }
