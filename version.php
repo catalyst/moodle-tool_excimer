@@ -25,8 +25,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version = 2026031711;
-$plugin->release = 2026031711;
+$plugin->version = 2026031712;
+$plugin->release = 2026031712;
 $plugin->requires  = 2023100900; // Moodle 4.3.
 $plugin->supported = [403, 503];
 $plugin->component = 'tool_excimer';
