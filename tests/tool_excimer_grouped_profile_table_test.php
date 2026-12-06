@@ -28,7 +28,7 @@ require_once(__DIR__ . "/quick_save_trait.php");
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \tool_excimer\grouped_profile_table
  */
-final class tool_excimer_grouped_profile_table_test extends excimer_testcase {
+final class tool_excimer_grouped_profile_table_test extends \advanced_testcase {
     use quick_save_trait;
 
     /**
