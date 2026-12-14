@@ -25,10 +25,11 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version = 2026031712;
-$plugin->release = 2026031712;
+$plugin->version = 2026031713;
+$plugin->release = 2026031713;
 $plugin->requires  = 2023100900; // Moodle 4.3.
 $plugin->supported = [403, 503];
 $plugin->component = 'tool_excimer';
+$plugin->package = 'Catalyst core plugins';
 $plugin->maturity  = MATURITY_STABLE;
 $plugin->dependencies = [];
