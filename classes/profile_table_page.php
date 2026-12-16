@@ -95,6 +95,7 @@ class profile_table_page {
      * @param \moodle_url $url The base URL for the form action (should include any non-filter params).
      * @param string $current The current filter value.
      * @param array $filters Exact-match filters from the table, used to render the delete button.
+     * @param string $deleteallbutton The HTML for the delete all button.
      * @return string HTML
      */
     private static function render_filter_form(
