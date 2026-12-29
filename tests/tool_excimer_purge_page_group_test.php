@@ -16,6 +16,7 @@
 
 namespace tool_excimer;
 
+use PHPUnit\Framework\Attributes\CoversMethod;
 use tool_excimer\task\purge_page_groups;
 
 /**
@@ -26,6 +27,7 @@ use tool_excimer\task\purge_page_groups;
  * @copyright 2022, Catalyst IT
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[CoversMethod(purge_page_groups::class, 'execute')]
 final class tool_excimer_purge_page_group_test extends \advanced_testcase {
     /**
      * Set up before each test
@@ -37,8 +39,6 @@ final class tool_excimer_purge_page_group_test extends \advanced_testcase {
 
     /**
      * Tests purging of expired page group records.
-     *
-     * @covers \tool_excimer\task\purge_page_groups::execute
      */
     public function test_purge(): void {
         global $DB;

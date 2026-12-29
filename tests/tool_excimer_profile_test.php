@@ -16,6 +16,9 @@
 
 namespace tool_excimer;
 
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversMethod;
+
 defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . "/quick_save_trait.php");
@@ -29,6 +32,10 @@ require_once(__DIR__ . "/quick_save_trait.php");
  * @copyright  2022 Catalyst IT
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[CoversMethod(flamed3_node::class, 'from_sample_set_samples')]
+#[CoversMethod(profile::class, 'get_flamedatad3json')]
+#[CoversClass(sample_set::class)]
+#[CoversMethod(profile::class, 'save_record')]
 final class tool_excimer_profile_test extends \advanced_testcase {
     use quick_save_trait;
 
@@ -106,8 +113,6 @@ final class tool_excimer_profile_test extends \advanced_testcase {
     /**
      * Tests flamedata
      *
-     * @covers \tool_excimer\flamed3_node::from_sample_set_samples
-     * @covers \tool_excimer\profile::get_flamedatad3json
      * @throws \coding_exception
      */
     public function test_set_flamedata(): void {
@@ -130,9 +135,6 @@ final class tool_excimer_profile_test extends \advanced_testcase {
 
     /**
      * Tests saving profiles.
-     *
-     * @covers \tool_excimer\sample_set
-     * @covers \tool_excimer\profile::save_record
      */
     public function test_save(): void {
         global $DB;
@@ -184,8 +186,6 @@ final class tool_excimer_profile_test extends \advanced_testcase {
 
     /**
      * Tests the partial saving of a profile.
-     *
-     * @covers \tool_excimer\profile::save_record
      */
     public function test_partial_save(): void {
         $this->preventResetByRollback();
@@ -255,8 +255,6 @@ final class tool_excimer_profile_test extends \advanced_testcase {
 
     /**
      * Tests profiling reasons.
-     *
-     * @covers \tool_excimer\profile::save_record
      */
     public function test_reasons_are_being_stored(): void {
         global $DB;
@@ -287,8 +285,6 @@ final class tool_excimer_profile_test extends \advanced_testcase {
 
     /**
      * Tests $COURSE->id is saved when logging.
-     *
-     * @covers \tool_excimer\profile::save_record
      */
     public function test_save_course(): void {
         global $COURSE, $DB;

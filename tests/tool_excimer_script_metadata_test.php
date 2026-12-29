@@ -16,6 +16,8 @@
 
 namespace tool_excimer;
 
+use PHPUnit\Framework\Attributes\CoversMethod;
+
 /**
  * Units tests for the scriptmetadata class.
  *
@@ -24,6 +26,12 @@ namespace tool_excimer;
  * @copyright 2022, Catalyst IT
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[CoversMethod(script_metadata::class, 'strip_parameters')]
+#[CoversMethod(script_metadata::class, 'get_parameters')]
+#[CoversMethod(script_metadata::class, 'get_groupby_value')]
+#[CoversMethod(script_metadata::class, 'get_sample_limit')]
+#[CoversMethod(script_metadata::class, 'get_normalised_relative_script_path')]
+#[CoversMethod(script_metadata::class, 'get_redactable_param_names')]
 final class tool_excimer_script_metadata_test extends \advanced_testcase {
     /**
      * Set up before each test
@@ -36,16 +44,16 @@ final class tool_excimer_script_metadata_test extends \advanced_testcase {
     /**
      * Tests strip_parameters
      *
-     * @covers \tool_excimer\script_metadata::strip_parameters
-     * @dataProvider strip_parameters_provider
-     * @param string $config
-     * @param array $params
-     * @param array $expected
+     * The plugin supports Moodle versions that ignore PHPUnit attributes, so the provider is iterated directly
+     * rather than via #[DataProvider].
      */
-    public function test_strip_parameters(string $config, array $params, array $expected): void {
-        set_config('redact_params', $config, 'tool_excimer');
-        script_metadata::init();
-        $this->assertEquals($expected, script_metadata::strip_parameters($params));
+    public function test_strip_parameters(): void {
+        foreach (self::strip_parameters_provider() as $casename => $case) {
+            [$config, $params, $expected] = $case;
+            set_config('redact_params', $config, 'tool_excimer');
+            script_metadata::init();
+            $this->assertEquals($expected, script_metadata::strip_parameters($params), 'Case ' . $casename);
+        }
     }
 
     /**
@@ -81,32 +89,36 @@ final class tool_excimer_script_metadata_test extends \advanced_testcase {
     /**
      * Tests get_parameters()
      *
-     * @dataProvider get_parameters_provider
-     * @covers \tool_excimer\script_metadata::get_parameters
-     * @param string $querystring
-     * @param string $expected
-     * @param bool $fallback params that shouldn't be retrieved using $ME
+     * The plugin supports Moodle versions that ignore PHPUnit attributes, so the provider is iterated directly
+     * rather than via #[DataProvider].
+     *
+     * In each case, the third provider value ($fallback) marks params that shouldn't be retrieved using $ME.
      */
-    public function test_get_parameters(string $querystring, string $expected, bool $fallback): void {
+    public function test_get_parameters(): void {
         global $ME;
 
-        script_metadata::init();
+        foreach (self::get_parameters_provider() as $casename => $case) {
+            [$querystring, $expected, $fallback] = $case;
+            $message = 'Case ' . $casename;
 
-        $globalme = $ME ?? null;
-        $ME = 'abc.php?' . $querystring;
-        $params = script_metadata::get_parameters(profile::SCRIPTTYPE_WEB);
-        if (!$fallback) {
-            $this->assertEquals($expected, $params);
-        } else {
-            $this->assertEquals('', $params);
+            script_metadata::init();
+
+            $globalme = $ME ?? null;
+            $ME = 'abc.php?' . $querystring;
+            $params = script_metadata::get_parameters(profile::SCRIPTTYPE_WEB);
+            if (!$fallback) {
+                $this->assertEquals($expected, $params, $message);
+            } else {
+                $this->assertEquals('', $params, $message);
+            }
+            $ME = $globalme;
+
+            $serverquerystring = $_SERVER['QUERY_STRING'] ?? null;
+            $_SERVER['QUERY_STRING'] = $querystring;
+            $params = script_metadata::get_parameters(profile::SCRIPTTYPE_WEB);
+            $this->assertEquals($expected, $params, $message);
+            $_SERVER['QUERY_STRING'] = $serverquerystring;
         }
-        $ME = $globalme;
-
-        $serverquerystring = $_SERVER['QUERY_STRING'] ?? null;
-        $_SERVER['QUERY_STRING'] = $querystring;
-        $params = script_metadata::get_parameters(profile::SCRIPTTYPE_WEB);
-        $this->assertEquals($expected, $params);
-        $_SERVER['QUERY_STRING'] = $serverquerystring;
     }
 
     /**
@@ -132,21 +144,20 @@ final class tool_excimer_script_metadata_test extends \advanced_testcase {
     /**
      * Test script_metadata::get_groupby_value().
      *
-     * @dataProvider scriptgroup_value_provider
-     * @covers \tool_excimer\script_metadata::get_groupby_value
-     * @param string $request
-     * @param string $pathinfo
-     * @param string $parameters
-     * @param string $expected
+     * The plugin supports Moodle versions that ignore PHPUnit attributes, so the provider is iterated directly
+     * rather than via #[DataProvider].
      */
-    public function test_get_groupby_value(string $request, string $pathinfo, string $parameters, string $expected): void {
-        script_metadata::init();
-        $profile = new profile();
-        $profile->set('request', $request);
-        $profile->set('pathinfo', $pathinfo);
-        $profile->set('parameters', $parameters);
-        $group = script_metadata::get_groupby_value($profile);
-        $this->assertEquals($expected, $group);
+    public function test_get_groupby_value(): void {
+        foreach (self::scriptgroup_value_provider() as $casename => $case) {
+            [$request, $pathinfo, $parameters, $expected] = $case;
+            script_metadata::init();
+            $profile = new profile();
+            $profile->set('request', $request);
+            $profile->set('pathinfo', $pathinfo);
+            $profile->set('parameters', $parameters);
+            $group = script_metadata::get_groupby_value($profile);
+            $this->assertEquals($expected, $group, 'Case ' . $casename);
+        }
     }
 
     /**
@@ -169,16 +180,17 @@ final class tool_excimer_script_metadata_test extends \advanced_testcase {
     /**
      * Tests script_metadata::get_samplelimit().
      *
-     * @dataProvider sampling_limit_provider
-     * @covers \tool_excimer\script_metadata::get_sample_limit
-     * @param int $limit
-     * @param int $expected
+     * The plugin supports Moodle versions that ignore PHPUnit attributes, so the provider is iterated directly
+     * rather than via #[DataProvider].
      */
-    public function test_get_sample_limit(int $limit, int $expected): void {
+    public function test_get_sample_limit(): void {
         $this->preventResetByRollback();
-        set_config('samplelimit', $limit, 'tool_excimer');
-        script_metadata::init();
-        $this->assertEquals($expected, script_metadata::get_sample_limit());
+        foreach (self::sampling_limit_provider() as $casename => $case) {
+            [$limit, $expected] = $case;
+            set_config('samplelimit', $limit, 'tool_excimer');
+            script_metadata::init();
+            $this->assertEquals($expected, script_metadata::get_sample_limit(), 'Case ' . $casename);
+        }
     }
 
     /**
@@ -198,15 +210,18 @@ final class tool_excimer_script_metadata_test extends \advanced_testcase {
 
     /**
      * Tests script_metadata::get_normalised_relative_script_path().
-     * @dataProvider relative_script_path_provider
-     * @covers \tool_excimer\script_metadata::get_normalised_relative_script_path
-     * @param string $path
-     * @param string $expected
+     *
+     * The plugin supports Moodle versions that ignore PHPUnit attributes, so the provider is iterated directly
+     * rather than via #[DataProvider].
      */
-    public function test_get_normalised_relative_script_path(string $path, string $expected): void {
-        script_metadata::init();
-        $this->assertEquals($expected, script_metadata::get_normalised_relative_script_path($path, null));
-        $this->assertEquals($expected, script_metadata::get_normalised_relative_script_path(null, $path));
+    public function test_get_normalised_relative_script_path(): void {
+        foreach (self::relative_script_path_provider() as $casename => $case) {
+            [$path, $expected] = $case;
+            $message = 'Case ' . $casename;
+            script_metadata::init();
+            $this->assertEquals($expected, script_metadata::get_normalised_relative_script_path($path, null), $message);
+            $this->assertEquals($expected, script_metadata::get_normalised_relative_script_path(null, $path), $message);
+        }
     }
 
     /**
@@ -243,15 +258,16 @@ final class tool_excimer_script_metadata_test extends \advanced_testcase {
     /**
      * Tests get_redactable_param_names().
      *
-     * @covers \tool_excimer\script_metadata::get_redactable_param_names
-     * @dataProvider get_redactable_param_names_provider
-     * @param string $config
-     * @param array $expected
+     * The plugin supports Moodle versions that ignore PHPUnit attributes, so the provider is iterated directly
+     * rather than via #[DataProvider].
      */
-    public function test_get_redactable_param_names(string $config, array $expected): void {
-        set_config('redact_params', $config, 'tool_excimer');
-        script_metadata::init();
-        $this->assertEquals($expected, script_metadata::get_redactable_param_names());
+    public function test_get_redactable_param_names(): void {
+        foreach (self::get_redactable_param_names_provider() as $casename => $case) {
+            [$config, $expected] = $case;
+            set_config('redact_params', $config, 'tool_excimer');
+            script_metadata::init();
+            $this->assertEquals($expected, script_metadata::get_redactable_param_names(), 'Case ' . $casename);
+        }
     }
 
     /**

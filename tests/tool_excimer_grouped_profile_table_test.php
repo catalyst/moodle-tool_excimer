@@ -16,6 +16,8 @@
 
 namespace tool_excimer;
 
+use PHPUnit\Framework\Attributes\CoversClass;
+
 defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . "/quick_save_trait.php");
@@ -26,8 +28,8 @@ require_once(__DIR__ . "/quick_save_trait.php");
  * @package    tool_excimer
  * @copyright  2026 Catalyst IT
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \tool_excimer\grouped_profile_table
  */
+#[CoversClass(grouped_profile_table::class)]
 final class tool_excimer_grouped_profile_table_test extends \advanced_testcase {
     use quick_save_trait;
 

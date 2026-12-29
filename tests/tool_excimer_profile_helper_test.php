@@ -16,6 +16,9 @@
 
 namespace tool_excimer;
 
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversMethod;
+
 defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . "/quick_save_trait.php");
@@ -29,6 +32,11 @@ require_once(__DIR__ . "/quick_save_trait.php");
  * @copyright  2022 Catalyst IT
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[CoversMethod(profile_helper::class, 'purge_fastest')]
+#[CoversMethod(profile_helper::class, 'purge_fastest_by_group')]
+#[CoversMethod(profile_helper::class, 'purge_profiles_before_epoch_time')]
+#[CoversMethod(profile_helper::class, 'remove_reason')]
+#[CoversClass(profile::class)]
 final class tool_excimer_profile_helper_test extends \advanced_testcase {
     use quick_save_trait;
 
@@ -106,8 +114,6 @@ final class tool_excimer_profile_helper_test extends \advanced_testcase {
 
     /**
      * Tests the functionality to keep only the N slowest profiles.
-     *
-     * @covers \tool_excimer\profile_helper::purge_fastest
      */
     public function test_n_slowest_kept(): void {
         global $DB;
@@ -165,8 +171,6 @@ final class tool_excimer_profile_helper_test extends \advanced_testcase {
 
     /**
      * Tests the functionality to keep only the N slowest profiles accounting for locks.
-     *
-     * @covers \tool_excimer\profile_helper::purge_fastest
      */
     public function test_n_slowest_kept_with_locks(): void {
         global $DB;
@@ -203,7 +207,6 @@ final class tool_excimer_profile_helper_test extends \advanced_testcase {
     /**
      * Tests the functionality to keep only the N slowest profiles for each group.
      *
-     * @covers \tool_excimer\profile_helper::purge_fastest_by_group
      * @throws \dml_exception
      */
     public function test_n_slowest_kept_per_group(): void {
@@ -254,7 +257,6 @@ final class tool_excimer_profile_helper_test extends \advanced_testcase {
     /**
      * Tests the expiry of profiles.
      *
-     * @covers \tool_excimer\profile_helper::purge_profiles_before_epoch_time
      * @throws \dml_exception
      */
     public function test_purge_old_profiles(): void {
@@ -294,8 +296,6 @@ final class tool_excimer_profile_helper_test extends \advanced_testcase {
 
     /**
      * Tests the retainment of locked profiles when purging.
-     *
-     * @covers \tool_excimer\profile_helper::purge_profiles_before_epoch_time
      */
     public function test_purge_old_profiles_with_lock(): void {
         global $DB;
@@ -332,7 +332,6 @@ final class tool_excimer_profile_helper_test extends \advanced_testcase {
     /**
      * Tests removal reasons
      *
-     * @covers \tool_excimer\profile_helper::remove_reason
      * @throws \dml_exception
      */
     public function test_reasons_being_removed(): void {
@@ -373,7 +372,6 @@ final class tool_excimer_profile_helper_test extends \advanced_testcase {
     /**
      * Tests removal reasons with locks
      *
-     * @covers \tool_excimer\profile_helper::remove_reason
      * @throws \dml_exception
      */
     public function test_reasons_being_removed_with_lock(): void {
@@ -437,8 +435,6 @@ final class tool_excimer_profile_helper_test extends \advanced_testcase {
 
     /**
      * Tests cache
-     *
-     * @covers \tool_excimer\profile
      */
     public function test_minimal_db_reads_writes_for_warm_cache(): void {
         global $DB;

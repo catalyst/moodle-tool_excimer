@@ -16,6 +16,8 @@
 
 namespace tool_excimer;
 
+use PHPUnit\Framework\Attributes\CoversMethod;
+
 defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . "/excimer_testcase.php"); // This is needed. File will not be automatically included.
@@ -28,6 +30,8 @@ require_once(__DIR__ . "/excimer_testcase.php"); // This is needed. File will no
  * @copyright 2022, Catalyst IT
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[CoversMethod(cron_processor::class, 'findtaskname')]
+#[CoversMethod(cron_processor::class, 'on_interval')]
 final class tool_excimer_cron_processor_test extends excimer_testcase {
     /**
      * Set up before each test
@@ -39,8 +43,6 @@ final class tool_excimer_cron_processor_test extends excimer_testcase {
 
     /**
      * Tests cron_processor::findtaskname().
-     *
-     * @covers \tool_excimer\cron_processor::findtaskname
      */
     public function test_findtaskname(): void {
         $processor = new cron_processor();
@@ -59,8 +61,6 @@ final class tool_excimer_cron_processor_test extends excimer_testcase {
 
     /**
      * Tests cron_processor::on_interval().
-     *
-     * @covers \tool_excimer\cron_processor::on_interval
      */
     public function test_on_interval(): void {
         global $DB;

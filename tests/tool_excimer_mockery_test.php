@@ -16,6 +16,8 @@
 
 namespace tool_excimer;
 
+use PHPUnit\Framework\Attributes\CoversMethod;
+
 defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . "/excimer_testcase.php"); // This is needed. File will not be automatically included.
@@ -28,11 +30,12 @@ require_once(__DIR__ . "/excimer_testcase.php"); // This is needed. File will no
  * @copyright  2022, Catalyst IT
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[CoversMethod(excimer_testcase::class, 'get_log_entry_stub')]
+#[CoversMethod(excimer_testcase::class, 'get_log_stub')]
+#[CoversMethod(excimer_testcase::class, 'get_profiler_stub')]
 final class tool_excimer_mockery_test extends excimer_testcase {
     /**
      * Tests excimer_mockery::get_log_entry_stub()
-     *
-     * @covers \tool_excimer\excimer_testcase::get_log_entry_stub
      */
     public function test_log_entry(): void {
         $stub = $this->get_log_entry_stub(['c::a', 'b', 'c'], 100.3);
@@ -46,8 +49,6 @@ final class tool_excimer_mockery_test extends excimer_testcase {
 
     /**
      * Tests excimer_testcase::get_log_stub()
-     *
-     * @covers \tool_excimer\excimer_testcase::get_log_stub
      */
     public function test_log(): void {
         $log = $this->get_log_stub([
@@ -73,8 +74,6 @@ final class tool_excimer_mockery_test extends excimer_testcase {
 
     /**
      * Tests excimer_testcase::get_profiler_stub()
-     *
-     * @covers \tool_excimer\excimer_testcase::get_profiler_stub
      */
     public function test_profiler(): void {
         $profiler = $this->get_profiler_stub([
