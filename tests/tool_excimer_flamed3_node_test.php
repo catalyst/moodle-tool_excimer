@@ -16,6 +16,7 @@
 
 namespace tool_excimer;
 
+use PHPUnit\Framework\Attributes\CoversMethod;
 use tool_excimer\flamed3_node;
 
 defined('MOODLE_INTERNAL') || die();
@@ -30,6 +31,8 @@ require_once(__DIR__ . "/excimer_testcase.php"); // This is needed. File will no
  * @copyright 2021, Catalyst IT
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[CoversMethod(flamed3_node::class, 'add_excimer_trace_tail')]
+#[CoversMethod(flamed3_node::class, 'from_sample_set_samples')]
 final class tool_excimer_flamed3_node_test extends excimer_testcase {
     /**
      * Set up before each test
@@ -41,8 +44,6 @@ final class tool_excimer_flamed3_node_test extends excimer_testcase {
 
     /**
      * Test \tool_excimer\flamed3_node::add_excimer_trace_tail()
-     *
-     * @covers \tool_excimer\flamed3_node::add_excimer_trace_tail
      */
     public function test_add_excimer_trace_tail(): void {
         $trace = [];
@@ -96,8 +97,6 @@ final class tool_excimer_flamed3_node_test extends excimer_testcase {
 
     /**
      * Tests flamed3_node::from_excimer_log_entries
-     *
-     * @covers \tool_excimer\flamed3_node::from_sample_set_samples
      */
     public function test_from_excimer_log_entries(): void {
         $samples = [
@@ -130,8 +129,6 @@ final class tool_excimer_flamed3_node_test extends excimer_testcase {
 
     /**
      * Test from log entries counts.
-     *
-     * @covers \tool_excimer\flamed3_node::from_sample_set_samples
      */
     public function test_from_excimer_log_entries_counts(): void {
         $samples = [

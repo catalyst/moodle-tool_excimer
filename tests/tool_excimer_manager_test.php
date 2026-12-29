@@ -16,6 +16,8 @@
 
 namespace tool_excimer;
 
+use PHPUnit\Framework\Attributes\CoversMethod;
+
 /**
  * Units tests for the manager class.
  *
@@ -24,6 +26,8 @@ namespace tool_excimer;
  * @copyright 2022, Catalyst IT
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[CoversMethod(manager::class, 'is_profiling')]
+#[CoversMethod(manager::class, 'approximate_increment')]
 final class tool_excimer_manager_test extends \advanced_testcase {
     /**
      * Set up before each test
@@ -35,8 +39,6 @@ final class tool_excimer_manager_test extends \advanced_testcase {
 
     /**
      * Test is_profiling().
-     *
-     * @covers \tool_excimer\manager::is_profiling
      */
     public function test_is_profiling(): void {
         // Do not assume any config is set or unset.
@@ -74,8 +76,6 @@ final class tool_excimer_manager_test extends \advanced_testcase {
 
     /**
      * Covers approximate_increment
-     *
-     * @covers \tool_excimer\manager::approximate_increment
      */
     public function test_approximate_increment(): void {
         // Run tests for the first portion of expected counts.

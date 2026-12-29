@@ -16,6 +16,8 @@
 
 namespace tool_excimer;
 
+use PHPUnit\Framework\Attributes\CoversClass;
+
 /**
  * Units tests for the helper class.
  *
@@ -23,8 +25,8 @@ namespace tool_excimer;
  * @author    Matthew Hilton <matthewhilton@catalyst-au.net>
  * @copyright 2023, Catalyst IT
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \tool_excimer\helper
  */
+#[CoversClass(helper::class)]
 final class tool_excimer_helper_test extends \advanced_testcase {
     /**
      * Tests course_display_name function
@@ -73,19 +75,20 @@ final class tool_excimer_helper_test extends \advanced_testcase {
     /**
      * Tests timeval_to_float function.
      *
-     * @param int $seconds
-     * @param int $microseconds
-     * @param float $expected
-     * @dataProvider timeval_to_float_providor
+     * The plugin supports Moodle versions that ignore PHPUnit attributes, so the provider is iterated directly
+     * rather than via #[DataProvider].
+     *
      * @return void
      */
-    public function test_timeval_to_float(int $seconds, int $microseconds, float $expected): void {
-        $ru = [
-            'ru_utime.tv_usec' => $microseconds,
-            'ru_utime.tv_sec' => $seconds,
-        ];
-        $time = helper::timeval_to_float($ru, 'ru_utime');
-        $this->assertEquals($expected, round($time, 6));
+    public function test_timeval_to_float(): void {
+        foreach (self::timeval_to_float_providor() as $casename => $case) {
+            $ru = [
+                'ru_utime.tv_usec' => $case['microseconds'],
+                'ru_utime.tv_sec' => $case['seconds'],
+            ];
+            $time = helper::timeval_to_float($ru, 'ru_utime');
+            $this->assertEquals($case['expected'], round($time, 6), 'Case ' . $casename);
+        }
     }
 
     /**
@@ -117,39 +120,30 @@ final class tool_excimer_helper_test extends \advanced_testcase {
     /**
      * Test get_rusage_timediff function.
      *
-     * @param array $startusertimes
-     * @param array $startkerneltimes
-     * @param array $finishusertimes
-     * @param array $finishkerneltimes
-     * @param float $expecteduser
-     * @param float $expectedsystem
-     * @dataProvider rusage_timediff_providor
+     * The plugin supports Moodle versions that ignore PHPUnit attributes, so the provider is iterated directly
+     * rather than via #[DataProvider].
+     *
      * @return void
      */
-    public function test_rusage_timediff(
-        array $startusertimes,
-        array $startkerneltimes,
-        array $finishusertimes,
-        array $finishkerneltimes,
-        float $expecteduser,
-        float $expectedsystem
-    ): void {
-        $startru = [
-            'ru_utime.tv_usec' => $startusertimes['microseconds'],
-            'ru_utime.tv_sec' => $startusertimes['seconds'],
-            'ru_stime.tv_usec' => $startkerneltimes['microseconds'],
-            'ru_stime.tv_sec' => $startkerneltimes['seconds'],
-        ];
+    public function test_rusage_timediff(): void {
+        foreach (self::rusage_timediff_providor() as $casename => $case) {
+            $startru = [
+                'ru_utime.tv_usec' => $case['startusertimes']['microseconds'],
+                'ru_utime.tv_sec' => $case['startusertimes']['seconds'],
+                'ru_stime.tv_usec' => $case['startkerneltimes']['microseconds'],
+                'ru_stime.tv_sec' => $case['startkerneltimes']['seconds'],
+            ];
 
-        $finishru = [
-            'ru_utime.tv_usec' => $finishusertimes['microseconds'],
-            'ru_utime.tv_sec' => $finishusertimes['seconds'],
-            'ru_stime.tv_usec' => $finishkerneltimes['microseconds'],
-            'ru_stime.tv_sec' => $finishkerneltimes['seconds'],
-        ];
+            $finishru = [
+                'ru_utime.tv_usec' => $case['finishusertimes']['microseconds'],
+                'ru_utime.tv_sec' => $case['finishusertimes']['seconds'],
+                'ru_stime.tv_usec' => $case['finishkerneltimes']['microseconds'],
+                'ru_stime.tv_sec' => $case['finishkerneltimes']['seconds'],
+            ];
 
-        $times = helper::get_rusage_timediff($startru, $finishru);
-        $this->assertEquals(round($expecteduser, 6), round($times['user'], 6));
-        $this->assertEquals(round($expectedsystem, 6), round($times['system'], 6));
+            $times = helper::get_rusage_timediff($startru, $finishru);
+            $this->assertEquals(round($case['expecteduser'], 6), round($times['user'], 6), 'Case ' . $casename);
+            $this->assertEquals(round($case['expectedsystem'], 6), round($times['system'], 6), 'Case ' . $casename);
+        }
     }
 }

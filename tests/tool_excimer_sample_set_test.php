@@ -16,6 +16,8 @@
 
 namespace tool_excimer;
 
+use PHPUnit\Framework\Attributes\CoversMethod;
+
 defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . "/excimer_testcase.php");
@@ -29,11 +31,13 @@ require_once(__DIR__ . "/excimer_testcase.php");
  * @copyright  2022 Catalyst IT
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[CoversMethod(sample_set::class, 'add_many_samples')]
+#[CoversMethod(sample_set::class, 'apply_doubling')]
+#[CoversMethod(sample_set::class, 'merge_memory_usage_sample_set')]
+#[CoversMethod(sample_set::class, 'merge_trace_sample_set')]
 final class tool_excimer_sample_set_test extends excimer_testcase {
     /**
      * Tests adding samples to the object.
-     *
-     * @covers \tool_excimer\sample_set::add_many_samples
      */
     public function test_add_sample(): void {
         $samples = [
@@ -56,9 +60,6 @@ final class tool_excimer_sample_set_test extends excimer_testcase {
 
     /**
      * Tests the effect of filtering while adding samples.
-     *
-     * @covers \tool_excimer\sample_set::add_many_samples
-     * @covers \tool_excimer\sample_set::apply_doubling
      */
     public function test_filtering(): void {
         $samples = [
@@ -98,9 +99,6 @@ final class tool_excimer_sample_set_test extends excimer_testcase {
 
     /**
      * Tests stripping existing samples when calling apply_doubling.
-     *
-     * @covers \tool_excimer\sample_set::add_many_samples
-     * @covers \tool_excimer\sample_set::apply_doubling
      */
     public function test_stripping(): void {
         $samples = [
@@ -132,8 +130,6 @@ final class tool_excimer_sample_set_test extends excimer_testcase {
 
     /**
      * Tests the invoking of apply_doubling from within add_sample.
-     *
-     * @covers \tool_excimer\sample_set::add_many_samples
      */
     public function test_automatic_doubling_when_adding_samples(): void {
         $samples1 = [
@@ -181,8 +177,6 @@ final class tool_excimer_sample_set_test extends excimer_testcase {
 
     /**
      * Tests event count
-     *
-     * @covers \tool_excimer\sample_set::add_many_samples
      */
     public function test_event_count(): void {
         script_metadata::init();
@@ -203,10 +197,6 @@ final class tool_excimer_sample_set_test extends excimer_testcase {
 
     /**
      * Tests the effect of merging memory usage sample set while adding samples.
-     *
-     * @covers \tool_excimer\sample_set::add_many_samples
-     * @covers \tool_excimer\sample_set::apply_doubling
-     * @covers \tool_excimer\sample_set::merge_memory_usage_sample_set
      */
     public function test_merge_memory_usage_sample_set(): void {
         $samples = [
@@ -246,10 +236,6 @@ final class tool_excimer_sample_set_test extends excimer_testcase {
 
     /**
      * Tests the effect of merging memory usage sample set while adding samples.
-     *
-     * @covers \tool_excimer\sample_set::add_many_samples
-     * @covers \tool_excimer\sample_set::apply_doubling
-     * @covers \tool_excimer\sample_set::merge_trace_sample_set
      */
     public function test_merge_trace_sample_set(): void {
         $samples = [
@@ -289,8 +275,6 @@ final class tool_excimer_sample_set_test extends excimer_testcase {
 
     /**
      * Tests the invoking of apply_doubling from within add_sample.
-     *
-     * @covers \tool_excimer\sample_set::add_many_samples
      */
     public function test_automatic_web_doubling_when_adding_samples(): void {
         $samples1 = [
